@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>정치와 법 학습 카드</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <header class="header">
+            <h1>⚖️ 정치와 법 학습카드</h1>
+            <div class="user-info">
+                <span id="userName">학습자</span>
+                <button id="profileBtn" class="btn-secondary">내 학습 현황</button>
+            </div>
+        </header>
+
+        <!-- 네비게이션 -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="categories">카테고리</button>
+            <button class="tab-btn" data-tab="study">학습하기</button>
+            <button class="tab-btn" data-tab="quiz">퀴즈</button>
+            <button class="tab-btn" data-tab="review">복습</button>
+        </nav>
+
+        <!-- 카테고리 선택 화면 -->
+        <div id="categoriesTab" class="tab-content active">
+            <h2>학습할 주제를 선택하세요</h2>
+            <div class="categories-grid">
+                <div class="category-card" data-category="constitution">
+                    <div class="category-icon">📜</div>
+                    <h3>헌법</h3>
+                    <p>헌법의 기본 원리와 구조</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="constitution"></div>
+                    </div>
+                    <span class="progress-text" data-progress-text="constitution">0%</span>
+                </div>
+                <div class="category-card" data-category="rights">
+                    <div class="category-icon">✊</div>
+                    <h3>기본권</h3>
+                    <p>국민의 기본권과 의무</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="rights"></div>
+                    </div>
+                    <span class="progress-text" data-progress-text="rights">0%</span>
+                </div>
+                <div class="category-card" data-category="government">
+                    <div class="category-icon">🏛️</div>
+                    <h3>정부 형태</h3>
+                    <p>대통령제, 의원내각제 등</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="government"></div>
+                    </div>
+                    <span class="progress-text" data-progress-text="government">0%</span>
+                </div>
+                <div class="category-card" data-category="election">
+                    <div class="category-icon">🗳️</div>
+                    <h3>선거와 정당</h3>
+                    <p>선거제도와 정당제도</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="election"></div>
+                    </div>
+                    <span class="progress-text" data-progress-text="election">0%</span>
+                </div>
+                <div class="category-card" data-category="law">
+                    <div class="category-icon">⚖️</div>
+                    <h3>법의 이해</h3>
+                    <p>법의 종류와 체계</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="law"></div>
+                    </div>
+                    <span class="progress-text" data-progress-text="law">0%</span>
+                </div>
+                <div class="category-card" data-category="court">
+                    <div class="category-icon">👨‍⚖️</div>
+                    <h3>사법제도</h3>
+                    <p>법원과 재판 제도</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="court"></div>
+                    </div>
+                    <span class="progress-text" data-progress-text="court">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 학습 화면 -->
+        <div id="studyTab" class="tab-content">
+            <div class="study-header">
+                <button id="backToCategories" class="btn-secondary">← 카테고리로</button>
+                <h2 id="studyTitle">학습 중</h2>
+                <div class="study-progress">
+                    <span id="currentCard">1</span> / <span id="totalCards">0</span>
+                </div>
+            </div>
+
+            <div class="flashcard-container">
+                <div class="flashcard" id="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <h3>용어</h3>
+                            <p id="cardTerm"></p>
+                            <p class="hint">카드를 클릭하면 뒤집힙니다</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <h3>설명</h3>
+                            <p id="cardDefinition"></p>
+                            <p class="hint">카드를 클릭하면 다시 뒤집힙니다</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-controls">
+                <button id="prevCard" class="btn-control">← 이전</button>
+                <button id="knowBtn" class="btn-primary">알고 있어요 ✓</button>
+                <button id="dontKnowBtn" class="btn-danger">모르겠어요 ✗</button>
+                <button id="nextCard" class="btn-control">다음 →</button>
+            </div>
+
+            <div class="bookmark-btn-container">
+                <button id="bookmarkBtn" class="btn-bookmark">★ 즐겨찾기</button>
+            </div>
+        </div>
+
+        <!-- 퀴즈 화면 -->
+        <div id="quizTab" class="tab-content">
+            <div id="quizStart" class="quiz-start">
+                <h2>퀴즈 모드</h2>
+                <p>학습한 내용을 테스트해보세요!</p>
+                <div class="quiz-options">
+                    <label>
+                        <input type="radio" name="quizCategory" value="all" checked>
+                        전체 카테고리
+                    </label>
+                    <label>
+                        <input type="radio" name="quizCategory" value="constitution">
+                        헌법
+                    </label>
+                    <label>
+                        <input type="radio" name="quizCategory" value="rights">
+                        기본권
+                    </label>
+                    <label>
+                        <input type="radio" name="quizCategory" value="government">
+                        정부 형태
+                    </label>
+                    <label>
+                        <input type="radio" name="quizCategory" value="election">
+                        선거와 정당
+                    </label>
+                    <label>
+                        <input type="radio" name="quizCategory" value="law">
+                        법의 이해
+                    </label>
+                    <label>
+                        <input type="radio" name="quizCategory" value="court">
+                        사법제도
+                    </label>
+                </div>
+                <button id="startQuizBtn" class="btn-primary">퀴즈 시작</button>
+            </div>
+
+            <div id="quizQuestion" class="quiz-question" style="display: none;">
+                <div class="quiz-header">
+                    <button id="exitQuiz" class="btn-secondary">← 나가기</button>
+                    <div class="quiz-progress">
+                        문제 <span id="quizCurrent">1</span> / <span id="quizTotal">10</span>
+                    </div>
+                    <div class="quiz-score">
+                        정답: <span id="quizScore">0</span>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h3>다음 설명에 해당하는 용어는?</h3>
+                    <p id="quizDefinition"></p>
+                </div>
+
+                <div class="quiz-choices">
+                    <button class="choice-btn" data-choice="0"></button>
+                    <button class="choice-btn" data-choice="1"></button>
+                    <button class="choice-btn" data-choice="2"></button>
+                    <button class="choice-btn" data-choice="3"></button>
+                </div>
+
+                <div id="quizFeedback" class="quiz-feedback"></div>
+            </div>
+
+            <div id="quizResult" class="quiz-result" style="display: none;">
+                <h2>퀴즈 완료!</h2>
+                <div class="result-score">
+                    <p>정답률</p>
+                    <h3 id="finalScore">0%</h3>
+                </div>
+                <p id="resultMessage"></p>
+                <div class="result-buttons">
+                    <button id="retryQuiz" class="btn-primary">다시 풀기</button>
+                    <button id="backToQuizStart" class="btn-secondary">퀴즈 선택으로</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 복습 화면 -->
+        <div id="reviewTab" class="tab-content">
+            <h2>즐겨찾기 & 복습</h2>
+            <div class="review-stats">
+                <div class="stat-card">
+                    <h3 id="bookmarkedCount">0</h3>
+                    <p>즐겨찾기한 카드</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="wrongCount">0</h3>
+                    <p>틀린 카드</p>
+                </div>
+            </div>
+            <div id="reviewCards" class="review-cards">
+                <p class="empty-message">아직 즐겨찾기하거나 틀린 카드가 없습니다.</p>
+            </div>
+        </div>
+
+        <!-- 프로필/학습 현황 모달 -->
+        <div id="profileModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>내 학습 현황</h2>
+                <div class="profile-section">
+                    <label for="userNameInput">이름:</label>
+                    <input type="text" id="userNameInput" placeholder="학습자 이름">
+                    <button id="saveNameBtn" class="btn-primary">저장</button>
+                </div>
+                <div class="stats-section">
+                    <h3>전체 학습 통계</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <p>총 학습한 카드</p>
+                            <h3 id="totalStudied">0</h3>
+                        </div>
+                        <div class="stat-item">
+                            <p>알고 있는 카드</p>
+                            <h3 id="totalKnown">0</h3>
+                        </div>
+                        <div class="stat-item">
+                            <p>즐겨찾기</p>
+                            <h3 id="totalBookmarked">0</h3>
+                        </div>
+                        <div class="stat-item">
+                            <p>완료한 퀴즈</p>
+                            <h3 id="totalQuizzes">0</h3>
+                        </div>
+                    </div>
+                    <h3>카테고리별 진도</h3>
+                    <div id="categoryProgress"></div>
+                </div>
+                <button id="resetProgress" class="btn-danger">학습 기록 초기화</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
